@@ -1,6 +1,23 @@
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
 function Home() {
+  const [isLoggedIn, setIsLoggedIn] = useState(
+    () => !!sessionStorage.getItem('token')
+  );
+
+  useEffect(() => {
+    const updateAuth = () => {
+      setIsLoggedIn(!!sessionStorage.getItem('token'));
+    };
+
+    window.addEventListener('auth-change', updateAuth);
+
+    return () => {
+      window.removeEventListener('auth-change', updateAuth);
+    };
+  }, []);
+
   return (
     <>
       <section className="hero">
@@ -105,9 +122,16 @@ function Home() {
           through a community built around sharing, not
           unnecessary buying.
         </p>
-        <Link to="/register" className="dark-btn">
-          Join Our Community →
-        </Link>
+
+        {isLoggedIn ? (
+          <Link to="/add-listing" className="dark-btn">
+            Share Your Style →
+          </Link>
+        ) : (
+          <Link to="/register" className="dark-btn">
+            Join Our Community →
+          </Link>
+        )}
       </section>
     </>
   );

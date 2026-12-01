@@ -4,11 +4,13 @@ require('dotenv').config();
 
 const connectDB = require('./db');
 const listingRoutes = require('./routes/ListingRoutes');
+const rentalApprovalRoutes = require('./routes/rentalApprovalRoutes'); 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 app.use('/api/listings', listingRoutes);
+app.use('/api/rental-approvals', rentalApprovalRoutes);
 // Health check required by the project
 app.get('/api/health', (req, res) => {
   res.status(200).json({ status: 'ok' });

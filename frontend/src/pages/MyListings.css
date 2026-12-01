@@ -129,3 +129,51 @@
     padding: 65px 20px;
   }
 }
+
+/* Edit Listing Form */
+.my-listing-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 25px;
+  padding-top: 25px;
+  border-top: 1px solid #eee5dd;
+}
+
+.my-listing-edit-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #29241f;
+}
+
+.my-listing-edit-form input,
+.my-listing-edit-form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #e5dcd3;
+  background: #faf8f5;
+  color: #29241f;
+  font-size: 14px;
+  border-radius: 2px;
+}
+
+.my-listing-edit-form input:focus,
+.my-listing-edit-form select:focus {
+  outline: none;
+  border-color: #9b7d6b;
+}
+
+.my-listing-edit-form .my-listing-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.my-listing-edit-form .my-listing-actions button {
+  flex: 1;
+  cursor: pointer;
+}

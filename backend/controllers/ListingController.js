@@ -126,10 +126,25 @@ const deleteListing = async (req, res) => {
   }
 };
 
+const getMyListings = async (req, res) => {
+  try {
+    const listings = await Listing.find({
+      ownerId: req.user._id
+    });
+
+    res.status(200).json(listings);
+  } catch (error) {
+    res.status(500).json({
+      message: 'Failed to fetch your listings'
+    });
+  }
+};
+
 module.exports = {
   getListings,
   getListingById,
   createListing,
   updateListing,
-  deleteListing
+  deleteListing,
+  getMyListings
 };

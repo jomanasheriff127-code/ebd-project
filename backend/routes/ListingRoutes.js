@@ -6,13 +6,16 @@ const {
   getListingById,
   createListing,
   updateListing,
-  deleteListing
+  deleteListing,
+  getMyListings
+
 } = require('../controllers/ListingController');
 
 const { protect } = require('../middleware/authMiddleware');
 
 // Public routes
 router.get('/', getListings);
+router.get('/mine', protect, getMyListings);
 router.get('/:id', getListingById);
 
 // Protected routes

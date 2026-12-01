@@ -1,6 +1,47 @@
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 
 function Login() {
+  const navigate = useNavigate();
+
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+    setLoading(true);
+
+    try {
+      const response = await fetch('http://localhost:3000/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ email, password })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setError(data.message || 'Login failed');
+        return;
+      }
+
+      // Save token so other pages can authenticate requests
+      sessionStorage.setItem('token', data.token);
+
+      // Go to the homepage after login
+      navigate('/');
+    } catch (err) {
+      setError('Could not connect to the server. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="auth-page">
       <div className="auth-image login-image">
@@ -19,12 +60,16 @@ function Login() {
             Your next favorite look is waiting for you.
           </p>
 
-          <form className="auth-form">
+          <form className="auth-form" onSubmit={handleSubmit}>
             <label htmlFor="login-email">Email Address</label>
             <input
               id="login-email"
               type="email"
               placeholder="Enter your email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              autoComplete="email"
+              required
             />
 
             <label htmlFor="login-password">Password</label>
@@ -32,15 +77,29 @@ function Login() {
               id="login-password"
               type="password"
               placeholder="Enter your password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              autoComplete="current-password"
+              required
             />
 
-            <button className="dark-btn form-btn" disabled>
-              Log In →
+            {error && (
+              <p role="alert" style={{ color: '#a33d37', fontSize: '13px' }}>
+                {error}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              className="dark-btn form-btn"
+              disabled={loading}
+            >
+              {loading ? 'Logging in...' : 'Log In →'}
             </button>
           </form>
 
           <p className="form-note">
-            Login will be available once authentication is connected.
+            Your wardrobe, your style, your Rentique account.
           </p>
 
           <p className="auth-switch">

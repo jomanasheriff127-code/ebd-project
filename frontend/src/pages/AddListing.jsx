@@ -18,9 +18,51 @@ function AddListing() {
     });
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-  };
+  
+const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  const token = sessionStorage.getItem('token');
+
+  if (!token) {
+    alert('Please log in before adding a listing.');
+    return;
+  }
+
+  try {
+    const response = await fetch('http://localhost:3000/api/listings', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`
+      },
+      body: JSON.stringify({
+        ...form,
+        pricePerDay: Number(form.pricePerDay)
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      alert(data.message || 'Could not create listing');
+      return;
+    }
+
+    alert('Your fashion item was listed successfully!');
+
+    setForm({
+      title: '',
+      category: '',
+      size: '',
+      condition: '',
+      imageUrl: '',
+      pricePerDay: ''
+    });
+  } catch (error) {
+    alert('Could not connect to the server.');
+  }
+};
 
   return (
     <section className="listing-page">

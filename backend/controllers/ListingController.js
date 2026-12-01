@@ -54,8 +54,82 @@ const createListing = async (req, res) => {
   }
 };
 
+const updateListing = async (req, res) => {
+  try {
+    const listing = await Listing.findById(req.params.id);
+
+    if (!listing) {
+      return res.status(404).json({
+        message: 'Listing not found'
+      });
+    }
+
+    // Only the listing owner can edit it
+    if (listing.ownerId.toString() !== req.user._id.toString()) {
+      return res.status(403).json({
+        message: 'You cannot edit this listing'
+      });
+    }
+
+    const {
+      title,
+      category,
+      size,
+      condition,
+      imageUrl,
+      pricePerDay
+    } = req.body;
+
+    if (title !== undefined) listing.title = title;
+    if (category !== undefined) listing.category = category;
+    if (size !== undefined) listing.size = size;
+    if (condition !== undefined) listing.condition = condition;
+    if (imageUrl !== undefined) listing.imageUrl = imageUrl;
+    if (pricePerDay !== undefined) listing.pricePerDay = pricePerDay;
+
+    await listing.save();
+
+    res.status(200).json(listing);
+  } catch (error) {
+    res.status(400).json({
+      message: 'Could not update listing'
+    });
+  }
+};
+
+const deleteListing = async (req, res) => {
+  try {
+    const listing = await Listing.findById(req.params.id);
+
+    if (!listing) {
+      return res.status(404).json({
+        message: 'Listing not found'
+      });
+    }
+
+    // Only the listing owner can delete it
+    if (listing.ownerId.toString() !== req.user._id.toString()) {
+      return res.status(403).json({
+        message: 'You cannot delete this listing'
+      });
+    }
+
+    await listing.deleteOne();
+
+    res.status(200).json({
+      message: 'Listing deleted successfully'
+    });
+  } catch (error) {
+    res.status(400).json({
+      message: 'Could not delete listing'
+    });
+  }
+};
+
 module.exports = {
   getListings,
   getListingById,
-  createListing
+  createListing,
+  updateListing,
+  deleteListing
 };

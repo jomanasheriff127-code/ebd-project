@@ -3,13 +3,21 @@ const router = express.Router();
 
 const {
   getListings,
-  getListingById
+  getListingById,
+  createListing,
+  updateListing,
+  deleteListing
 } = require('../controllers/ListingController');
 
-// Get all listings
+// Public routes
 router.get('/', getListings);
-
-// Get one listing
 router.get('/:id', getListingById);
 
+// Protected routes will be added here after Judy
+// finishes the authentication middleware.
+// POST /         -> createListing
+// PUT /:id       -> updateListing
+// DELETE /:id    -> deleteListing
+
 module.exports = router;
+

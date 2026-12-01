@@ -1,10 +1,11 @@
-
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import Home from './pages/Home';
 import Explore from './pages/Explore';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import './App.css';
+import AddListing from './pages/AddListing';
+import MyListings from './pages/MyListings';
 
 function App() {
   return (
@@ -33,6 +34,8 @@ function App() {
             <Route path="/explore" element={<Explore />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
+            <Route path="/add-listing" element={<AddListing />} />
+            <Route path="/my-listings" element={<MyListings />} />
           </Routes>
         </main>
 

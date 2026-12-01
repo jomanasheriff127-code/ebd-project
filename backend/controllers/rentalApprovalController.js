@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const Rental = require('../models/Rental');
 const Listing = require('../models/Listing');
 require('../models/User');
@@ -33,8 +34,13 @@ const decide = async (req, res, newStatus) => {
     const userId = getUserId(req);
     if (!userId) return res.status(401).json({ message: 'Not logged in' });
 
+        // A badly formed id can't match any request
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(404).json({ message: 'Request not found' });
+    }
+
     const rental = await Rental.findById(req.params.id).populate('listingId');
-    if (!rental) return res.status(404).json({ message: 'Request not found' });
+    if (!rental || !rental.listingId) return res.status(404).json({ message: 'Request not found' });
 
     // Only the owner of the item can decide
     if (rental.listingId.ownerId.toString() !== userId.toString()) {

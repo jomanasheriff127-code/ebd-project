@@ -6,6 +6,7 @@ const API = 'http://localhost:3000/api/rental-approvals';
 function IncomingRequests() {
   const [requests, setRequests] = useState([]);
   const [message, setMessage] = useState('');
+  const [savingId, setSavingId] = useState(null); // request being saved right now
 
   // Token saved by Judy's Login page
   const token = sessionStorage.getItem('token');
@@ -25,13 +26,25 @@ function IncomingRequests() {
   useEffect(() => { loadRequests(); }, []);
 
   const decide = async (id, action) => {
-    const res = await fetch(`${API}/${id}/${action}`, {
-      method: 'PATCH',
-      headers: authHeader
-    });
-    const data = await res.json();
-    setMessage(res.ok ? `Request ${data.status}` : data.message);
-    loadRequests();
+    // Rejecting can't be undone, so ask first
+    if (action === 'reject' && !window.confirm('Reject this rental request? This cannot be undone.')) {
+      return;
+    }
+
+    setSavingId(id);
+    try {
+      const res = await fetch(`${API}/${id}/${action}`, {
+        method: 'PATCH',
+        headers: authHeader
+      });
+      const data = await res.json();
+      setMessage(res.ok ? `Request ${data.status}` : data.message);
+      await loadRequests();
+    } catch (err) {
+      setMessage('Could not connect to the server. Please try again.');
+    } finally {
+      setSavingId(null);
+    }
   };
 
   return (
@@ -60,8 +73,20 @@ function IncomingRequests() {
 
             {r.status === 'pending' && (
               <div className="request-actions">
-                <button className="approve-btn" onClick={() => decide(r._id, 'approve')}>Approve</button>
-                <button className="reject-btn" onClick={() => decide(r._id, 'reject')}>Reject</button>
+                <button
+                  className="approve-btn"
+                  disabled={savingId === r._id}
+                  onClick={() => decide(r._id, 'approve')}
+                >
+                  {savingId === r._id ? 'Saving…' : 'Approve'}
+                </button>
+                <button
+                  className="reject-btn"
+                  disabled={savingId === r._id}
+                  onClick={() => decide(r._id, 'reject')}
+                >
+                  Reject
+                </button>
               </div>
             )}
           </div>

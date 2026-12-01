@@ -6,6 +6,7 @@ import Register from './pages/Register';
 import './App.css';
 import AddListing from './pages/AddListing';
 import MyListings from './pages/MyListings';
+import IncomingRequests from './pages/IncomingRequests';
 
 function App() {
   return (
@@ -36,6 +37,7 @@ function App() {
             <Route path="/register" element={<Register />} />
             <Route path="/add-listing" element={<AddListing />} />
             <Route path="/my-listings" element={<MyListings />} />
+            <Route path="/incoming-requests" element={<IncomingRequests />} />
           </Routes>
         </main>
 

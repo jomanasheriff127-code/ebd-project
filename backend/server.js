@@ -5,12 +5,22 @@ require('dotenv').config();
 const connectDB = require('./db');
 const listingRoutes = require('./routes/ListingRoutes');
 const authRoutes = require('./routes/authRoutes');
+const rentalApprovalRoutes = require('./routes/rentalApprovalRoutes');
+
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+
+// Judy's authentication routes
 app.use('/api/auth', authRoutes);
+
+// Jomana's fashion listing routes
 app.use('/api/listings', listingRoutes);
+
+// Salma's rental approval routes
+app.use('/api/rental-approvals', rentalApprovalRoutes);
+
 // Health check required by the project
 app.get('/api/health', (req, res) => {
   res.status(200).json({ status: 'ok' });
@@ -28,4 +38,3 @@ async function startServer() {
 }
 
 startServer();
-

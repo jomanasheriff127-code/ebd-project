@@ -66,9 +66,27 @@ const decide = async (req, res, newStatus) => {
       }
     }
 
-    rental.status = newStatus;
+        rental.status = newStatus;
     await rental.save();
-    res.status(200).json(rental);
+
+    // After approving, automatically reject other pending requests
+    // for the same item whose dates overlap (the item is no longer free)
+    let autoRejected = 0;
+    if (newStatus === 'approved') {
+      const result = await Rental.updateMany(
+        {
+          _id: { $ne: rental._id },
+          listingId: rental.listingId._id,
+          status: 'pending',
+          startDate: { $lte: rental.endDate },
+          endDate: { $gte: rental.startDate }
+        },
+        { status: 'rejected' }
+      );
+      autoRejected = result.modifiedCount;
+    }
+
+    res.status(200).json({ ...rental.toObject(), autoRejected });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }

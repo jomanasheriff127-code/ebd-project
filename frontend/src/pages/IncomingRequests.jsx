@@ -38,8 +38,13 @@ function IncomingRequests() {
         headers: authHeader
       });
       const data = await res.json();
-      setMessage(res.ok ? `Request ${data.status}` : data.message);
-      await loadRequests();
+      if (!res.ok) {
+        setMessage(data.message);
+      } else if (data.autoRejected > 0) {
+        setMessage(`Request approved. ${data.autoRejected} other request(s) for overlapping dates were automatically rejected.`);
+      } else {
+        setMessage(`Request ${data.status}`);
+      }      await loadRequests();
     } catch (err) {
       setMessage('Could not connect to the server. Please try again.');
     } finally {

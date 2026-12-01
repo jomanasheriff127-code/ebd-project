@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 import {
   BrowserRouter,
@@ -9,6 +10,7 @@ import {
 
 import Home from './pages/Home';
 import Explore from './pages/Explore';
+import RequestRental from './pages/RequestRental';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import AddListing from './pages/AddListing';
@@ -69,9 +71,10 @@ function AppContent() {
               <Link to="/incoming-requests" className="login-btn">
                 Requests
               </Link>
+
               <Link to="/my-rentals" className="login-btn">
-  My Rentals
-</Link>
+                My Rentals
+              </Link>
 
               <button
                 type="button"
@@ -99,6 +102,10 @@ function AppContent() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/explore" element={<Explore />} />
+          <Route
+            path="/request-rental/:listingId"
+            element={<RequestRental />}
+          />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/add-listing" element={<AddListing />} />
@@ -107,8 +114,7 @@ function AppContent() {
             path="/incoming-requests"
             element={<IncomingRequests />}
           />
-       
-       <Route path="/my-rentals" element={<MyRentals />} />
+          <Route path="/my-rentals" element={<MyRentals />} />
         </Routes>
       </main>
 

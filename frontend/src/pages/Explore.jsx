@@ -1,4 +1,6 @@
+
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 
 function Explore() {
   const [search, setSearch] = useState('');
@@ -28,7 +30,6 @@ function Explore() {
     fetchListings();
   }, []);
 
-  // Filter listings by search and category
   const filteredListings = listings.filter((listing) => {
     const matchesSearch = listing.title
       .toLowerCase()
@@ -62,7 +63,7 @@ function Explore() {
         <div className="filter-bar">
           <input
             type="text"
-            placeholder="Search for dresses, bags, accessories..."
+            placeholder="Search for items..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -107,10 +108,7 @@ function Explore() {
               <div className="listing-card" key={listing._id}>
                 <div className="listing-card-image">
                   {listing.imageUrl ? (
-                    <img
-                      src={listing.imageUrl}
-                      alt={listing.title}
-                    />
+                    <img src={listing.imageUrl} alt={listing.title} />
                   ) : (
                     <span>RENTIQUE</span>
                   )}
@@ -125,6 +123,13 @@ function Explore() {
                   <strong>
                     EGP {listing.pricePerDay} / day
                   </strong>
+
+                  <Link
+                    to={`/request-rental/${listing._id}`}
+                    className="dark-btn"
+                  >
+                    Request to Rent
+                  </Link>
                 </div>
               </div>
             ))}

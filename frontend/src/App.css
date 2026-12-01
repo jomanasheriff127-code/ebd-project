@@ -585,6 +585,116 @@ a {
   }
 }
 
+
+/* RENTAL LISTINGS */
+
+.listing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 35px;
+}
+
+.listing-card {
+  background: #fff;
+  border: 1px solid #e9e0d8;
+  overflow: hidden;
+}
+
+.listing-card img {
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+  display: block;
+}
+
+.listing-info {
+  padding: 22px;
+}
+
+.listing-info h3 {
+  font-size: 25px;
+  margin: 10px 0;
+}
+
+.listing-info p:not(.eyebrow) {
+  color: #766b63;
+  font-size: 13px;
+  margin: 10px 0;
+}
+
+.listing-info .dark-btn {
+  margin-top: 15px;
+}
+
+@media (max-width: 800px) {
+  .listing-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* RENTAL REQUEST PAGE */
+
+.rental-request-page {
+  max-width: 750px;
+  margin: 60px auto;
+  padding: 40px;
+  background: #fff;
+  border: 1px solid #e9e0d8;
+}
+
+.rental-request-page h1 {
+  font-size: 36px;
+  margin-bottom: 25px;
+}
+
+.rental-request-page h2 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.rental-request-page form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.rental-request-page label {
+  font-size: 14px;
+  color: #766b63;
+}
+
+.rental-request-page input {
+  padding: 13px;
+  border: 1px solid #d8cec4;
+  background: #faf8f5;
+  font: inherit;
+  margin-bottom: 15px;
+}
+
+.rental-request-page h3 {
+  margin: 15px 0;
+  color: #6b5143;
+}
+
+.rental-request-page button {
+  cursor: pointer;
+  padding: 14px 22px;
+  border: none;
+  background: #4b382e;
+  color: white;
+  font: inherit;
+}
+
+@media (max-width: 800px) {
+  .rental-request-page {
+    margin: 30px 15px;
+    padding: 25px;
+  }
+}
+
+
 /* EXPLORE LISTING CARDS */
 
 .listing-grid {
@@ -638,6 +748,10 @@ a {
   font-weight: normal;
 }
 
+.listing-card-info .dark-btn {
+  margin-top: 15px;
+}
+
 @media (max-width: 800px) {
   .listing-grid {
     grid-template-columns: 1fr;
@@ -645,6 +759,67 @@ a {
 
   .listing-card-image {
     height: 300px;
+  }
+}
+
+/* RENTAL REQUEST PAGE */
+
+.rental-request-page {
+  max-width: 750px;
+  margin: 60px auto;
+  padding: 40px;
+  background: #fff;
+  border: 1px solid #e9e0d8;
+}
+
+.rental-request-page h1 {
+  font-size: 36px;
+  margin-bottom: 25px;
+}
+
+.rental-request-page h2 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.rental-request-page form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.rental-request-page label {
+  font-size: 14px;
+  color: #766b63;
+}
+
+.rental-request-page input {
+  padding: 13px;
+  border: 1px solid #d8cec4;
+  background: #faf8f5;
+  font: inherit;
+  margin-bottom: 15px;
+}
+
+.rental-request-page h3 {
+  margin: 15px 0;
+  color: #6b5143;
+}
+
+.rental-request-page button {
+  cursor: pointer;
+  padding: 14px 22px;
+  border: none;
+  background: #4b382e;
+  color: white;
+  font: inherit;
+}
+
+@media (max-width: 800px) {
+  .rental-request-page {
+    margin: 30px 15px;
+    padding: 25px;
   }
 }
 

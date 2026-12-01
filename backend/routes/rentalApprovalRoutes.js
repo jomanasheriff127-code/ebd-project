@@ -11,3 +11,5 @@ const {
 router.get('/incoming', getIncomingRequests);
 router.patch('/:id/approve', approveRequest);
 router.patch('/:id/reject', rejectRequest);
+
+module.exports = router;

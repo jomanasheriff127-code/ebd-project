@@ -65,6 +65,10 @@ function AppContent() {
                 Add Listing
               </Link>
 
+              <Link to="/incoming-requests" className="login-btn">
+                Requests
+              </Link>
+
               <button
                 type="button"
                 className="join-btn"

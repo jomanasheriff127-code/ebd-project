@@ -14,6 +14,8 @@ const rentalSchema = new mongoose.Schema({
   startDate: { type: Date, required: true },
   endDate: { type: Date, required: true },
   totalPrice: { type: Number, required: true, min: 0 },
+  pickupDate: { type: Date, default: null },
+  returnDate: { type: Date, default: null },
   status: {
     type: String,
     enum: ['pending', 'approved', 'rejected', 'active', 'returned'],

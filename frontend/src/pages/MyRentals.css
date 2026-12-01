@@ -1,0 +1,72 @@
+.rentals-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 30px;
+}
+
+.rentals-page h1 {
+  font-size: 36px;
+  color: #29241e;
+  margin-bottom: 15px;
+}
+
+.rental-card {
+  background: #ffffff;
+  border: 1px solid #ded5ca;
+  border-radius: 12px;
+  padding: 25px;
+  margin: 25px 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.rental-card h3 {
+  font-size: 25px;
+  margin-bottom: 20px;
+  color: #29241e;
+}
+
+.rental-card p {
+  margin: 12px 0;
+  color: #51483f;
+}
+
+.rental-card button {
+  background: #29241e;
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.rental-card button:hover {
+  background: #9c8069;
+}
+
+.rental-status {
+  display: inline-block;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+.rental-status.approved {
+  background: #f4e6c9;
+  color: #856404;
+}
+
+.rental-status.active {
+  background: #dcebdc;
+  color: #356b35;
+}
+
+.rental-status.returned {
+  background: #e4e4e4;
+  color: #555555;
+}
+
+.rental-card hr {
+  display: none;
+}

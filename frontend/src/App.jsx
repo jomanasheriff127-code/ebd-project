@@ -14,6 +14,7 @@ import Register from './pages/Register';
 import AddListing from './pages/AddListing';
 import MyListings from './pages/MyListings';
 import IncomingRequests from './pages/IncomingRequests';
+import MyRentals from './pages/MyRentals';
 import './App.css';
 
 function AppContent() {
@@ -68,6 +69,9 @@ function AppContent() {
               <Link to="/incoming-requests" className="login-btn">
                 Requests
               </Link>
+              <Link to="/my-rentals" className="login-btn">
+  My Rentals
+</Link>
 
               <button
                 type="button"
@@ -103,6 +107,8 @@ function AppContent() {
             path="/incoming-requests"
             element={<IncomingRequests />}
           />
+       
+       <Route path="/my-rentals" element={<MyRentals />} />
         </Routes>
       </main>
 

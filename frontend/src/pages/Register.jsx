@@ -33,6 +33,8 @@ function Register() {
 
       // Save the login token
       sessionStorage.setItem('token', data.token);
+      
+      window.dispatchEvent(new Event('auth-change'));
 
       // Redirect to homepage
       navigate('/');

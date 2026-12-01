@@ -9,15 +9,15 @@ const {
   deleteListing
 } = require('../controllers/ListingController');
 
+const { protect } = require('../middleware/authMiddleware');
+
 // Public routes
 router.get('/', getListings);
 router.get('/:id', getListingById);
 
-// Protected routes will be added here after Judy
-// finishes the authentication middleware.
-// POST /         -> createListing
-// PUT /:id       -> updateListing
-// DELETE /:id    -> deleteListing
+// Protected routes
+router.post('/', protect, createListing);
+router.put('/:id', protect, updateListing);
+router.delete('/:id', protect, deleteListing);
 
 module.exports = router;
-

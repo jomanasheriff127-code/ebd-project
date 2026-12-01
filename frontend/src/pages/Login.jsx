@@ -32,6 +32,7 @@ function Login() {
 
       // Save token so other pages can authenticate requests
       sessionStorage.setItem('token', data.token);
+      window.dispatchEvent(new Event('auth-change'));
 
       // Go to the homepage after login
       navigate('/');

@@ -1,13 +1,14 @@
-
 const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
 
+const connectDB = require('./db');
+const listingRoutes = require('./routes/ListingRoutes');
 const app = express();
 
 app.use(cors());
 app.use(express.json());
-
+app.use('/api/listings', listingRoutes);
 // Health check required by the project
 app.get('/api/health', (req, res) => {
   res.status(200).json({ status: 'ok' });
@@ -15,6 +16,14 @@ app.get('/api/health', (req, res) => {
 
 const PORT = 3000;
 
-app.listen(PORT, () => {
-  console.log(`Rentique backend running on port ${PORT}`);
-});
+// Connect to MongoDB before starting the server
+async function startServer() {
+  await connectDB();
+
+  app.listen(PORT, () => {
+    console.log(`Rentique backend running on port ${PORT}`);
+  });
+}
+
+startServer();
+

@@ -67,7 +67,9 @@ setCurrentUserId(payload.userId);
           rental._id === id
             ? {
               ...rental,
-              status: action === 'pickup' ? 'active' : 'returned'
+              status: data.rental.status,
+pickupDate: data.rental.pickupDate,
+returnDate: data.rental.returnDate
             }
             : rental
         )
@@ -113,6 +115,17 @@ setCurrentUserId(payload.userId);
           </p>
 
           <p>Total Price: {rental.totalPrice} EGP</p>
+          {rental.pickupDate && (
+  <p>
+    Pickup Date: {new Date(rental.pickupDate).toLocaleString()}
+  </p>
+)}
+
+{rental.returnDate && (
+  <p>
+    Return Date: {new Date(rental.returnDate).toLocaleString()}
+  </p>
+)}
 
           <p>
   Status:{" "}

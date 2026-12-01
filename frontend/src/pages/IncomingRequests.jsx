@@ -7,11 +7,16 @@ function IncomingRequests() {
   const [requests, setRequests] = useState([]);
   const [message, setMessage] = useState('');
 
-  // TEMPORARY until Judy's login is ready
-  const userId = localStorage.getItem('userId');
+  // Token saved by Judy's Login page
+  const token = sessionStorage.getItem('token');
+  const authHeader = { Authorization: `Bearer ${token}` };
 
   const loadRequests = async () => {
-    const res = await fetch(`${API}/incoming`, { headers: { 'x-user-id': userId } });
+    if (!token) {
+      setMessage('Please log in to see your rental requests.');
+      return;
+    }
+    const res = await fetch(`${API}/incoming`, { headers: authHeader });
     const data = await res.json();
     if (res.ok) setRequests(data);
     else setMessage(data.message);
@@ -22,7 +27,7 @@ function IncomingRequests() {
   const decide = async (id, action) => {
     const res = await fetch(`${API}/${id}/${action}`, {
       method: 'PATCH',
-      headers: { 'x-user-id': userId }
+      headers: authHeader
     });
     const data = await res.json();
     setMessage(res.ok ? `Request ${data.status}` : data.message);
@@ -38,7 +43,7 @@ function IncomingRequests() {
 
       <div className="requests-content">
         {message && <p className="requests-message">{message}</p>}
-        {requests.length === 0 && <p>No rental requests yet.</p>}
+        {token && requests.length === 0 && <p>No rental requests yet.</p>}
 
         {requests.map(r => (
           <div className="request-card" key={r._id}>

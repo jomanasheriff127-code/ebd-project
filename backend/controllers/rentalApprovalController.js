@@ -1,10 +1,10 @@
 const Rental = require('../models/Rental');
 const Listing = require('../models/Listing');
+require('../models/User');
 
-// TEMPORARY: until Judy's JWT middleware is ready, the user id comes from a header.
-// Later replace this with: return req.user.id;
+// The logged-in user is attached by Judy's protect middleware
 function getUserId(req) {
-  return req.user?.id || req.headers['x-user-id'];
+  return req.user?._id;
 }
 
 // GET incoming requests for listings I own

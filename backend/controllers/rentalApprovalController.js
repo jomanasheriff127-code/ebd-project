@@ -1,10 +1,11 @@
+const mongoose = require('mongoose');
 const Rental = require('../models/Rental');
 const Listing = require('../models/Listing');
+require('../models/User');
 
-// TEMPORARY: until Judy's JWT middleware is ready, the user id comes from a header.
-// Later replace this with: return req.user.id;
+// The logged-in user is attached by Judy's protect middleware
 function getUserId(req) {
-  return req.user?.id || req.headers['x-user-id'];
+  return req.user?._id;
 }
 
 // GET incoming requests for listings I own
@@ -33,8 +34,13 @@ const decide = async (req, res, newStatus) => {
     const userId = getUserId(req);
     if (!userId) return res.status(401).json({ message: 'Not logged in' });
 
+        // A badly formed id can't match any request
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(404).json({ message: 'Request not found' });
+    }
+
     const rental = await Rental.findById(req.params.id).populate('listingId');
-    if (!rental) return res.status(404).json({ message: 'Request not found' });
+    if (!rental || !rental.listingId) return res.status(404).json({ message: 'Request not found' });
 
     // Only the owner of the item can decide
     if (rental.listingId.ownerId.toString() !== userId.toString()) {
@@ -60,9 +66,27 @@ const decide = async (req, res, newStatus) => {
       }
     }
 
-    rental.status = newStatus;
+        rental.status = newStatus;
     await rental.save();
-    res.status(200).json(rental);
+
+    // After approving, automatically reject other pending requests
+    // for the same item whose dates overlap (the item is no longer free)
+    let autoRejected = 0;
+    if (newStatus === 'approved') {
+      const result = await Rental.updateMany(
+        {
+          _id: { $ne: rental._id },
+          listingId: rental.listingId._id,
+          status: 'pending',
+          startDate: { $lte: rental.endDate },
+          endDate: { $gte: rental.startDate }
+        },
+        { status: 'rejected' }
+      );
+      autoRejected = result.modifiedCount;
+    }
+
+    res.status(200).json({ ...rental.toObject(), autoRejected });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }

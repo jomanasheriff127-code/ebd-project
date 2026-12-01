@@ -18,3 +18,4 @@
 .status.approved { color: #4f7a4f; }
 .status.rejected { color: #a14d4d; }
 .status.pending { color: #b08a4f; }
+.approve-btn:disabled, .reject-btn:disabled { opacity: 0.5; cursor: default; }

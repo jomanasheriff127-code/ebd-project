@@ -1,15 +1,16 @@
 const express = require('express');
 const router = express.Router();
 
+const { protect } = require('../middleware/authMiddleware');
 const {
   getIncomingRequests,
   approveRequest,
   rejectRequest
 } = require('../controllers/rentalApprovalController');
 
-// TODO: add Judy's auth middleware to these routes when it is ready
-router.get('/incoming', getIncomingRequests);
-router.patch('/:id/approve', approveRequest);
-router.patch('/:id/reject', rejectRequest);
+// Only logged-in users can reach these routes
+router.get('/incoming', protect, getIncomingRequests);
+router.patch('/:id/approve', protect, approveRequest);
+router.patch('/:id/reject', protect, rejectRequest);
 
 module.exports = router;

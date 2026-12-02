@@ -10,13 +10,21 @@ function ListingReviews({
 }) {
     const [refreshKey, setRefreshKey] = useState(0);
 
+    const rentalListingId =
+        completedRental?.listingId?._id ||
+        completedRental?.listingId;
+
+    const rentalRenterId =
+        completedRental?.renterId?._id ||
+        completedRental?.renterId;
+
     const canReview =
         token &&
         currentUserId &&
-        completedRental &&
+        completedRental?._id &&
         completedRental.status === 'returned' &&
-        String(completedRental.listingId) === String(listingId) &&
-        String(completedRental.renterId) === String(currentUserId);
+        String(rentalListingId) === String(listingId) &&
+        String(rentalRenterId) === String(currentUserId);
 
     return (
         <section className="listing-reviews">
@@ -29,6 +37,7 @@ function ListingReviews({
 
             {canReview ? (
                 <ReviewForm
+                    key={completedRental._id}
                     rentalId={completedRental._id}
                     token={token}
                     onReviewSaved={() => {

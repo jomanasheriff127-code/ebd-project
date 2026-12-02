@@ -114,15 +114,24 @@ function Explore() {
                   )}
                 </div>
 
-                <div className="listing-card-info">
-                  <p className="eyebrow">{listing.category}</p>
-                  <h3>{listing.title}</h3>
-                  <p>
-                    Size {listing.size} · {listing.condition}
-                  </p>
-                  <strong>
-                    EGP {listing.pricePerDay} / day
-                  </strong>
+                
+<div className="listing-card-info">
+  <p className="eyebrow">{listing.category}</p>
+
+  <h3>{listing.title}</h3>
+
+  <p className="listing-owner">
+    Listed by: {listing.ownerId?.name || 'Rentique Member'}
+  </p>
+
+  <p>
+    Size {listing.size} · {listing.condition}
+  </p>
+
+  <strong>
+    EGP {listing.pricePerDay} / day
+  </strong>
+
 
                   <Link
                     to={`/request-rental/${listing._id}`}

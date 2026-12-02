@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import {
   BrowserRouter,
   Routes,
@@ -21,6 +21,7 @@ import './App.css';
 
 function AppContent() {
   const navigate = useNavigate();
+  const menuRef = useRef(null);
 
   const [isLoggedIn, setIsLoggedIn] = useState(
     () => !!sessionStorage.getItem('token')
@@ -38,9 +39,33 @@ function AppContent() {
     };
   }, []);
 
+  useEffect(() => {
+    const handleOutsideClick = (event) => {
+      if (
+        menuRef.current &&
+        !menuRef.current.contains(event.target)
+      ) {
+        menuRef.current.removeAttribute('open');
+      }
+    };
+
+    document.addEventListener('mousedown', handleOutsideClick);
+
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+    };
+  }, []);
+
+  const closeMenu = () => {
+    menuRef.current?.removeAttribute('open');
+  };
+
   const handleLogout = () => {
     sessionStorage.removeItem('token');
+    sessionStorage.removeItem('user');
     setIsLoggedIn(false);
+    window.dispatchEvent(new Event('auth-change'));
+    closeMenu();
     navigate('/');
   };
 
@@ -59,31 +84,39 @@ function AppContent() {
 
         <div className="nav-actions">
           {isLoggedIn ? (
-            <>
-              <Link to="/my-listings" className="login-btn">
-                My Listings
-              </Link>
+            <details className="account-menu" ref={menuRef}>
+              <summary className="account-menu-trigger">
+                My Account <span>⌄</span>
+              </summary>
 
-              <Link to="/add-listing" className="login-btn">
-                Add Listing
-              </Link>
+              <div className="account-dropdown">
+                <Link to="/my-listings" onClick={closeMenu}>
+                  My Listings
+                </Link>
 
-              <Link to="/incoming-requests" className="login-btn">
-                Requests
-              </Link>
+                <Link to="/add-listing" onClick={closeMenu}>
+                  + Add Listing
+                </Link>
 
-              <Link to="/my-rentals" className="login-btn">
-                My Rentals
-              </Link>
+                <Link to="/incoming-requests" onClick={closeMenu}>
+                  Incoming Requests
+                </Link>
 
-              <button
-                type="button"
-                className="join-btn"
-                onClick={handleLogout}
-              >
-                Log Out
-              </button>
-            </>
+                <Link to="/my-rentals" onClick={closeMenu}>
+                  My Rentals
+                </Link>
+
+                <div className="account-menu-divider"></div>
+
+                <button
+                  type="button"
+                  className="account-logout"
+                  onClick={handleLogout}
+                >
+                  Log Out
+                </button>
+              </div>
+            </details>
           ) : (
             <>
               <Link to="/login" className="login-btn">

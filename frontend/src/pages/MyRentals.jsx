@@ -28,19 +28,36 @@ function MyRentals() {
 
         setCurrentUserId(payload.userId);
 
-        const response = await fetch(API_URL, {
-          headers: {
-            Authorization: `Bearer ${token}`
-          }
-        });
+        
+const [requestsResponse, pickupResponse] = await Promise.all([
+  fetch('http://localhost:3000/api/rentals/my', {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  }),
+  fetch(API_URL, {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  })
+]);
 
-        const data = await response.json();
+if (!requestsResponse.ok || !pickupResponse.ok) {
+  throw new Error('Failed to load rentals');
+}
 
-        if (!response.ok) {
-          throw new Error(data.message || 'Failed to load rentals');
-        }
+const myRequests = await requestsResponse.json();
+const pickupRentals = await pickupResponse.json();
 
-        setRentals(data);
+// Combine both sources, without duplicate rentals
+const combined = new Map();
+
+[...myRequests, ...pickupRentals].forEach((rental) => {
+  combined.set(rental._id, rental);
+});
+
+setRentals(Array.from(combined.values()));
+
       } catch (err) {
         setError(err.message);
       } finally {

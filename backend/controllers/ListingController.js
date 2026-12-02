@@ -3,10 +3,14 @@ const Listing = require('../models/Listing');
 // Get all fashion listings
 const getListings = async (req, res) => {
   try {
-    const listings = await Listing.find();
+    const listings = await Listing.find()
+      .populate('ownerId', 'name');
+
     res.status(200).json(listings);
   } catch (error) {
-    res.status(500).json({ message: 'Could not get listings' });
+    res.status(500).json({
+      message: 'Could not get listings'
+    });
   }
 };
 

@@ -823,3 +823,109 @@ a {
   }
 }
 
+
+/* Rentique Account Dropdown */
+
+.navbar {
+  position: relative;
+  z-index: 100;
+}
+
+.account-menu {
+  position: relative;
+}
+
+.account-menu-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #29241f;
+  color: #ffffff;
+  padding: 15px 24px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  list-style: none;
+}
+
+.account-menu-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.account-menu-trigger span {
+  font-size: 17px;
+}
+
+.account-menu-trigger:hover {
+  background: #493b32;
+}
+
+.account-menu-trigger:focus-visible {
+  outline: 2px solid #9b7d6b;
+  outline-offset: 3px;
+}
+
+.account-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 235px;
+  padding: 10px 0;
+  background: #ffffff;
+  border: 1px solid #eee5dd;
+  box-shadow: 0 12px 30px rgba(41, 36, 31, 0.1);
+  z-index: 1000;
+}
+
+.account-dropdown a,
+.account-dropdown button {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px 20px;
+  background: transparent;
+  border: none;
+  color: #29241f;
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.account-dropdown a:hover,
+.account-dropdown button:hover {
+  background: #faf8f5;
+  color: #9b7d6b;
+}
+
+.account-menu-divider {
+  height: 1px;
+  margin: 8px 15px;
+  background: #eee5dd;
+}
+
+.account-dropdown .account-logout {
+  color: #a33d37;
+}
+
+@media (max-width: 650px) {
+  .navbar {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .navbar nav {
+    order: 3;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .account-menu-trigger {
+    padding: 12px 15px;
+  }
+}

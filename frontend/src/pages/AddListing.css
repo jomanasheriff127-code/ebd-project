@@ -1,0 +1,145 @@
+
+/* ADD LISTING PAGE */
+
+.listing-page {
+  background: #faf8f5;
+  padding-bottom: 110px;
+}
+
+.listing-header {
+  background: #eee5dd;
+  text-align: center;
+  padding: 75px 20px 85px;
+}
+
+.listing-header h1 {
+  font-size: clamp(36px, 4vw, 54px);
+  margin: 20px auto;
+  max-width: 800px;
+  line-height: 1.2;
+}
+
+.listing-header > p:last-child {
+  color: #72655c;
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 500px;
+  margin: auto;
+}
+
+.listing-container {
+  max-width: 760px;
+  margin: -35px auto 0;
+  padding: 50px 60px 60px;
+  background: #fff;
+  border: 1px solid #e9e3de;
+  position: relative;
+}
+
+.listing-form-header span {
+  color: #997d69;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.listing-form-header h2 {
+  font-size: 35px;
+  margin: 15px 0;
+}
+
+.listing-form-header p {
+  font-size: 13px;
+  color: #80736a;
+  margin-bottom: 35px;
+}
+
+.listing-form {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+}
+
+.listing-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.listing-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.listing-field label {
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.listing-field input,
+.listing-field select {
+  padding: 16px;
+  width: 100%;
+  box-sizing: border-box;
+  background: #faf8f5;
+  border: 1px solid #ded5ce;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  color: #28231f;
+  outline-color: #a48b77;
+}
+
+.listing-field input::placeholder {
+  color: #a79b91;
+}
+
+.listing-field small {
+  font-size: 11px;
+  color: #91847a;
+}
+
+.listing-bottom {
+  border-top: 1px solid #e9e3de;
+  margin-top: 12px;
+  padding-top: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+
+.listing-bottom p {
+  max-width: 300px;
+  color: #80736a;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.listing-bottom .dark-btn {
+  white-space: nowrap;
+}
+
+@media (max-width: 800px) {
+  .listing-container {
+    margin: -25px 20px 0;
+    padding: 35px 25px;
+  }
+
+  .listing-row {
+    grid-template-columns: 1fr;
+  }
+
+  .listing-bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .listing-bottom .dark-btn {
+    width: 100%;
+  }
+
+  .listing-header {
+    padding: 65px 20px;
+  }
+}

@@ -1,0 +1,21 @@
+.requests-page { background: #faf8f5; min-height: 650px; }
+.requests-header { background: #eee5dd; padding: 85px 20px; text-align: center; }
+.requests-header h1 { font-size: clamp(36px, 4vw, 54px); margin: 20px 0; }
+.requests-header p { font-size: 14px; color: #72655c; }
+.requests-content { max-width: 1000px; margin: auto; padding: 60px 30px 100px; }
+.requests-message { color: #72655c; margin-bottom: 20px; }
+.request-card {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #fff; border: 1px solid #eee5dd; padding: 25px; margin-bottom: 18px;
+}
+.request-card h3 { margin: 0 0 8px; }
+.request-card p { margin: 4px 0; color: #72655c; font-size: 14px; }
+.request-actions { display: flex; gap: 12px; }
+.approve-btn, .reject-btn { padding: 10px 22px; border: none; cursor: pointer; }
+.approve-btn { background: #3b302a; color: #fff; }
+.reject-btn { background: #eee5dd; color: #3b302a; }
+.status { display: inline-block; margin-top: 8px; font-size: 12px; text-transform: uppercase; }
+.status.approved { color: #4f7a4f; }
+.status.rejected { color: #a14d4d; }
+.status.pending { color: #b08a4f; }
+.approve-btn:disabled, .reject-btn:disabled { opacity: 0.5; cursor: default; }

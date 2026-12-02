@@ -19,10 +19,16 @@ const getMyRentals = async (req, res) => {
       ],
       status: { $in: ['approved', 'active', 'returned'] }
     })
-      .populate('listingId', 'title imageUrl pricePerDay ownerId')
-      .populate('renterId', 'name')
-      .sort({ startDate: 1 });
-
+      .populate({
+  path: 'listingId',
+  select: 'title imageUrl pricePerDay ownerId',
+  populate: {
+    path: 'ownerId',
+    select: 'name'
+  }
+})
+.populate('renterId', 'name')
+.sort({ startDate: 1 });
     res.status(200).json(rentals);
   } catch (error) {
     res.status(500).json({

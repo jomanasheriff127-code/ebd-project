@@ -7,14 +7,12 @@ const createRentalRequest = async (req, res) => {
   try {
     const { listingId, startDate, endDate } = req.body;
 
-    // Check that all required information is provided
     if (!listingId || !startDate || !endDate) {
       return res.status(400).json({
         message: 'Please provide the listing ID, start date and end date'
       });
     }
 
-    // Check that the dates are valid
     const start = new Date(startDate);
     const end = new Date(endDate);
 
@@ -30,7 +28,6 @@ const createRentalRequest = async (req, res) => {
       });
     }
 
-    // Find the listing
     const listing = await Listing.findById(listingId);
 
     if (!listing) {
@@ -39,14 +36,12 @@ const createRentalRequest = async (req, res) => {
       });
     }
 
-    // Calculate rental duration and total price
     const duration = Math.ceil(
       (end - start) / (1000 * 60 * 60 * 24)
     );
 
     const totalPrice = duration * listing.pricePerDay;
 
-    // Create the rental request
     const rental = await Rental.create({
       listingId,
       renterId: req.user._id,
@@ -68,12 +63,20 @@ const createRentalRequest = async (req, res) => {
   }
 };
 
-// Get all rental requests made by the logged-in customer
+// Get rental requests made by the logged-in customer
 const getMyRentalRequests = async (req, res) => {
   try {
     const rentals = await Rental.find({
       renterId: req.user._id
-    }).populate('listingId');
+    })
+      .populate('renterId', 'name')
+      .populate({
+        path: 'listingId',
+        populate: {
+          path: 'ownerId',
+          select: 'name'
+        }
+      });
 
     res.status(200).json(rentals);
 

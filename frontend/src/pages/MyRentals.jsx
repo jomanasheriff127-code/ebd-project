@@ -1,8 +1,10 @@
+
 import { useEffect, useState } from 'react';
 import './MyRentals.css';
 import ListingReviews from '../components/ListingReviews';
 
 const API_URL = 'http://localhost:3000/api/pickup-returns';
+const REQUESTS_URL = 'http://localhost:3000/api/rentals/my';
 
 function MyRentals() {
   const [rentals, setRentals] = useState([]);
@@ -21,43 +23,46 @@ function MyRentals() {
         }
 
         const payload = JSON.parse(
-          atob(token.split('.')[1]
-            .replace(/-/g, '+')
-            .replace(/_/g, '/'))
+          atob(
+            token
+              .split('.')[1]
+              .replace(/-/g, '+')
+              .replace(/_/g, '/')
+          )
         );
 
         setCurrentUserId(payload.userId);
 
-        
-const [requestsResponse, pickupResponse] = await Promise.all([
-  fetch('http://localhost:3000/api/rentals/my', {
-    headers: {
-      Authorization: `Bearer ${token}`
-    }
-  }),
-  fetch(API_URL, {
-    headers: {
-      Authorization: `Bearer ${token}`
-    }
-  })
-]);
+        const [requestsResponse, pickupResponse] = await Promise.all([
+          fetch(REQUESTS_URL, {
+            headers: {
+              Authorization: `Bearer ${token}`
+            }
+          }),
+          fetch(API_URL, {
+            headers: {
+              Authorization: `Bearer ${token}`
+            }
+          })
+        ]);
 
-if (!requestsResponse.ok || !pickupResponse.ok) {
-  throw new Error('Failed to load rentals');
-}
+        if (!requestsResponse.ok || !pickupResponse.ok) {
+          throw new Error('Failed to load rentals');
+        }
 
-const myRequests = await requestsResponse.json();
-const pickupRentals = await pickupResponse.json();
+        const myRequests = await requestsResponse.json();
+        const pickupRentals = await pickupResponse.json();
 
-// Combine both sources, without duplicate rentals
-const combined = new Map();
+        // Combine both sources without duplicate rentals.
+        // Pickup/return data takes priority when the same rental
+        // appears in both responses.
+        const combined = new Map();
 
-[...myRequests, ...pickupRentals].forEach((rental) => {
-  combined.set(rental._id, rental);
-});
+        [...myRequests, ...pickupRentals].forEach((rental) => {
+          combined.set(rental._id, rental);
+        });
 
-setRentals(Array.from(combined.values()));
-
+        setRentals(Array.from(combined.values()));
       } catch (err) {
         setError(err.message);
       } finally {
@@ -107,12 +112,12 @@ setRentals(Array.from(combined.values()));
       <h1>Manage Pickups and Returns</h1>
 
       <p>
-        View approved rentals and track item pickups
+        View your rental requests and track item pickups
         and returns.
       </p>
 
       <h2>My Rentals</h2>
-      <p>Track your rentals from approval to return.</p>
+      <p>Track your rentals from request to return.</p>
 
       {loading && <p>Loading rentals...</p>}
 
@@ -122,92 +127,116 @@ setRentals(Array.from(combined.values()));
         <p>No rentals to manage yet.</p>
       )}
 
-      {!loading && !error && rentals.map((rental) => (
-        <div key={rental._id} className="rental-card">
+      {!loading && !error && rentals.map((rental) => {
+        const ownerId =
+          rental.listingId?.ownerId?._id ||
+          rental.listingId?.ownerId;
 
-          <h3>{rental.listingId?.title || 'Rental Item'}</h3>
+        const renterId =
+          rental.renterId?._id ||
+          rental.renterId;
 
-          <p>Renter: {rental.renterId?.name}</p>
+        const isOwner =
+          Boolean(currentUserId && ownerId) &&
+          String(ownerId) === String(currentUserId);
 
-          <p>
-            Start Date: {new Date(rental.startDate).toLocaleDateString()}
-          </p>
+        const isRenter =
+          Boolean(currentUserId && renterId) &&
+          String(renterId) === String(currentUserId);
 
-          <p>
-            End Date: {new Date(rental.endDate).toLocaleDateString()}
-          </p>
+        return (
+          <div key={rental._id} className="rental-card">
+            <h3>{rental.listingId?.title || 'Rental Item'}</h3>
 
-          <p>Total Price: {rental.totalPrice} EGP</p>
-
-          {rental.pickupDate && (
             <p>
-              Pickup Date: {new Date(rental.pickupDate).toLocaleString()}
+              Renter: {rental.renterId?.name || 'Unknown renter'}
             </p>
-          )}
 
-          {rental.returnDate && (
             <p>
-              Return Date: {new Date(rental.returnDate).toLocaleString()}
+              Owner: {rental.listingId?.ownerId?.name || 'Unknown owner'}
             </p>
-          )}
 
-          <p>
-            Status:{" "}
-            <span className={`rental-status ${rental.status}`}>
-              {rental.status}
-            </span>
-          </p>
+            <p>
+              Start Date:{' '}
+              {new Date(rental.startDate).toLocaleDateString()}
+            </p>
 
-          {rental.listingId?.ownerId !== currentUserId &&
-            rental.status === 'approved' && (
+            <p>
+              End Date:{' '}
+              {new Date(rental.endDate).toLocaleDateString()}
+            </p>
+
+            <p>Total Price: {rental.totalPrice} EGP</p>
+
+            {rental.pickupDate && (
+              <p>
+                Pickup Date:{' '}
+                {new Date(rental.pickupDate).toLocaleString()}
+              </p>
+            )}
+
+            {rental.returnDate && (
+              <p>
+                Return Date:{' '}
+                {new Date(rental.returnDate).toLocaleString()}
+              </p>
+            )}
+
+            <p>
+              Status:{' '}
+              <span className={`rental-status ${rental.status}`}>
+                {rental.status}
+              </span>
+            </p>
+
+            {!isOwner && rental.status === 'approved' && (
               <p>Waiting for the owner to confirm pickup.</p>
-          )}
+            )}
 
-          {rental.listingId?.ownerId !== currentUserId &&
-            rental.status === 'active' && (
+            {!isOwner && rental.status === 'active' && (
               <p>Waiting for the owner to confirm return.</p>
-          )}
+            )}
 
-          {rental.status === 'approved' &&
-            currentUserId &&
-            rental.listingId?.ownerId === currentUserId && (
+            {isOwner && rental.status === 'approved' && (
               <button
-                onClick={() => updateRentalStatus(rental._id, 'pickup')}
+                onClick={() =>
+                  updateRentalStatus(rental._id, 'pickup')
+                }
               >
                 Confirm Pickup
               </button>
-          )}
+            )}
 
-          {rental.status === 'active' &&
-            currentUserId &&
-            rental.listingId?.ownerId === currentUserId && (
+            {isOwner && rental.status === 'active' && (
               <button
-                onClick={() => updateRentalStatus(rental._id, 'return')}
+                onClick={() =>
+                  updateRentalStatus(rental._id, 'return')
+                }
               >
                 Confirm Return
               </button>
-          )}
+            )}
 
-          {rental.status === 'returned' && (
-            <p>Rental completed</p>
-          )}
+            {rental.status === 'returned' && (
+              <p>Rental completed</p>
+            )}
 
-          {/* Reviews and ratings - Use Case 6 */}
-          {rental.status === 'returned' &&
-            currentUserId &&
-            rental.listingId?._id &&
-            String(rental.renterId?._id) === String(currentUserId) && (
-              <ListingReviews
-                listingId={rental.listingId._id}
-                currentUserId={currentUserId}
-                token={sessionStorage.getItem('token')}
-                completedRental={rental}
-              />
-          )}
+            {/* Reviews and ratings - Use Case 6 */}
+            {rental.status === 'returned' &&
+              isRenter &&
+              rental.listingId?._id && (
+                <ListingReviews
+                  listingId={rental.listingId._id}
+                  currentUserId={currentUserId}
+                  token={sessionStorage.getItem('token')}
+                  completedRental={rental}
+                />
+              )}
 
-          <hr />
-        </div>
-      ))}
+            <hr />
+          </div>
+        );
+      })}
     </div>
   );
 }

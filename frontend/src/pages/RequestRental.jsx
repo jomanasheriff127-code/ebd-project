@@ -1,6 +1,6 @@
-
 import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
+import ReviewList from '../components/ReviewList';
 
 function RequestRental() {
   const { listingId } = useParams();
@@ -54,9 +54,9 @@ function RequestRental() {
       const response = await fetch('http://localhost:3000/api/rentals', {
         method: 'POST',
         headers: {
-  'Content-Type': 'application/json',
-  'Authorization': `Bearer ${sessionStorage.getItem('token')}`
-},
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${sessionStorage.getItem('token')}`
+        },
         body: JSON.stringify({
           listingId,
           startDate,
@@ -111,6 +111,10 @@ function RequestRental() {
       </form>
 
       {message && <p>{message}</p>}
+
+      {/* Customer reviews and ratings - Use Case 6 */}
+      <ReviewList listingId={listingId} />
+
     </div>
   );
 }

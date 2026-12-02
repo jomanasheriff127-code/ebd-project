@@ -1,4 +1,3 @@
-
 const dns = require('dns');
 dns.setServers(['8.8.8.8', '8.8.4.4']);
 
@@ -8,6 +7,7 @@ require('dotenv').config();
 
 const connectDB = require('./db');
 const listingRoutes = require('./routes/ListingRoutes');
+const reviewRoutes = require('./routes/reviewRoutes');
 const authRoutes = require('./routes/authRoutes');
 const rentalApprovalRoutes = require('./routes/rentalApprovalRoutes');
 const pickupReturnRoutes = require('./routes/pickupReturnRoutes');
@@ -23,6 +23,9 @@ app.use('/api/auth', authRoutes);
 
 // Fashion listing routes
 app.use('/api/listings', listingRoutes);
+
+// Review and rating routes
+app.use('/api/reviews', reviewRoutes);
 
 // Rental approval routes
 app.use('/api/rental-approvals', rentalApprovalRoutes);

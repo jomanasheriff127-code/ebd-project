@@ -1,10 +1,10 @@
-
 import { useState, useEffect, useRef } from 'react';
 import {
   BrowserRouter,
   Routes,
   Route,
   Link,
+  Navigate,
   useNavigate,
 } from 'react-router-dom';
 
@@ -132,23 +132,60 @@ function AppContent() {
       </header>
 
       <main>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/explore" element={<Explore />} />
-          <Route
-            path="/request-rental/:listingId"
-            element={<RequestRental />}
-          />
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/add-listing" element={<AddListing />} />
-          <Route path="/my-listings" element={<MyListings />} />
-          <Route
-            path="/incoming-requests"
-            element={<IncomingRequests />}
-          />
-          <Route path="/my-rentals" element={<MyRentals />} />
-        </Routes>
+        
+<Routes>
+  <Route path="/" element={<Home />} />
+
+  <Route path="/explore" element={<Explore />} />
+
+  <Route
+    path="/request-rental/:listingId"
+    element={
+      isLoggedIn
+        ? <RequestRental />
+        : <Navigate to="/login" replace />
+    }
+  />
+
+  <Route path="/login" element={<Login />} />
+  <Route path="/register" element={<Register />} />
+
+  <Route
+    path="/add-listing"
+    element={
+      isLoggedIn
+        ? <AddListing />
+        : <Navigate to="/login" replace />
+    }
+  />
+
+  <Route
+    path="/my-listings"
+    element={
+      isLoggedIn
+        ? <MyListings />
+        : <Navigate to="/login" replace />
+    }
+  />
+
+  <Route
+    path="/incoming-requests"
+    element={
+      isLoggedIn
+        ? <IncomingRequests />
+        : <Navigate to="/login" replace />
+    }
+  />
+
+  <Route
+    path="/my-rentals"
+    element={
+      isLoggedIn
+        ? <MyRentals />
+        : <Navigate to="/login" replace />
+    }
+  />
+</Routes>
       </main>
 
       <footer className="footer">

@@ -143,30 +143,44 @@ const reviewSchema = new mongoose.Schema({
 });
 ```
 
-
 ## 6. Run it locally
 
-> Leave this section as it is until Submission 2 (Thursday 10 December 2026,
-> 23:59). Then fill it in: we follow these steps to run your project.
-
 ### Back end
+
+1. Open a terminal in the project folder.
+2. Install the backend dependencies:
 
 ```bash
 cd backend
 npm install
-# create backend/.env from backend/.env.example (see the table below)
-npm start
 ```
 
-The API runs on http://localhost:3000.
+3. Create a file named `.env` inside the `backend` folder, using `.env.example` as a template.
+4. Add the required environment variables:
 
 | Variable in `.env` | What it is |
 |---|---|
-| `MONGODB_URI` | The connection string of your MongoDB Atlas database |
-| `JWT_SECRET` | Any long random text, used to sign login tokens |
-| [Any other variable] | [What it is] |
+| `MONGODB_URI` | MongoDB Atlas connection string for the database |
+| `JWT_SECRET` | A long, random secret used to sign and verify authentication tokens |
+
+Example structure (replace the placeholders with your own values):
+
+```env
+MONGODB_URI=your_mongodb_atlas_connection_string
+JWT_SECRET=your_long_random_secret
+```
+
+5. Start the backend:
+
+```bash
+npm start
+```
+
+The backend API runs at `http://localhost:3000`.
 
 ### Front end
+
+Open a second terminal in the project root folder:
 
 ```bash
 cd frontend
@@ -174,4 +188,13 @@ npm install
 npm run dev
 ```
 
-The app runs on [the address `npm run dev` prints, e.g. http://localhost:5173].
+Open the local URL shown by Vite in the terminal, usually `http://localhost:5173/`.
+
+Both the backend and frontend must remain running while using Rentique.
+
+### Notes
+
+- Use Node.js and npm to install and run the application.
+- You need access to a MongoDB Atlas database.
+- Do not commit the `.env` file or share database credentials.
+- The instructor can use their own MongoDB Atlas connection string and JWT secret.
